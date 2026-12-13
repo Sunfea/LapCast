@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>LapCast</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div id="loginOverlay" class="login-overlay hidden">
+    <form id="loginForm" class="login-card">
+      <h1>LapCast</h1>
+      <p>Enter the 4-digit PIN shown in your terminal</p>
+      <input id="pinInput" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="one-time-code" placeholder="0000" required>
+      <div id="loginError" class="login-error"></div>
+      <button type="submit" class="primary-btn">Connect</button>
+    </form>
+  </div>
+
+  <div id="viewer" class="viewer">
+    <video id="webrtcVideo" class="media-view hidden" autoplay playsinline muted></video>
+    <img id="stream" class="media-view hidden" alt="Screen Mirror Stream">
+    <div id="pausedBanner" class="paused-banner hidden">Stream Paused</div>
+  </div>
+
+  <input id="kbdInput" class="kbd-hidden-input" type="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Remote keyboard input">
+
+  <div id="controlsWrapper" class="controls-wrapper hidden">
+    <div id="quickKeysBar" class="quick-keys-bar hidden">
+      <button type="button" data-sym="65307">Esc</button>
+      <button type="button" data-sym="65289">Tab</button>
+      <button type="button" data-combo="ctrl+c">Ctrl+C</button>
+      <button type="button" data-combo="ctrl+v">Ctrl+V</button>
+      <button type="button" data-sym="65293">Enter</button>
+    </div>
+    <button id="toggleControlsBtn" type="button" class="fab-btn" aria-label="Toggle controls">Controls</button>
+    <div id="controlsBar" class="controls-bar">
+      <button id="pauseBtn" type="button">Pause</button>
+      <select id="resSelect" aria-label="Resolution">
+        <option value="720p">720p</option>
+        <option value="1080p">1080p</option>
+      </select>
+      <select id="fpsSelect" aria-label="FPS">
+        <option value="15">15 FPS</option>
+        <option value="30">30 FPS</option>
+        <option value="60">60 FPS</option>
+      </select>
+      <select id="bitrateSelect" aria-label="Bitrate">
+        <option value="auto">Bitrate: Auto</option>
+        <option value="low">Low (1.2M)</option>
+        <option value="medium">Med (2.5M)</option>
+        <option value="high">High (5.0M)</option>
+      </select>
+      <button id="cursorBtn" type="button">Cursor: ON</button>
+      <button id="audioBtn" type="button">Audio: OFF</button>
+      <button id="touchpadBtn" type="button" class="hidden">Touchpad: OFF</button>
+      <button id="keyboardBtn" type="button" class="hidden">Keyboard</button>
+      <button id="fsBtn" type="button">Fullscreen</button>
+      <span id="transportStatus" class="status">WebRTC</span>
+      <span id="wakeStatus" class="status">WakeLock: ...</span>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

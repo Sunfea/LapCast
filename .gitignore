@@ -1,0 +1,26 @@
+# Compiled binaries
+lapcast
+screen-mirror
+/mirror
+*.exe
+*.out
+
+# Environment & local secrets
+.env
+.env.*
+
+# TLS / certificates
+*.pem
+*.crt
+*.key
+
+# IDE & editor directories
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS temp files
+.DS_Store
+Thumbs.db
